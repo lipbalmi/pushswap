@@ -1,38 +1,34 @@
 NAME = push_swap
 FILES = push_swap.c 
-TEST = test
-MAIN = main.c
 HEADER = push_swap.h
 CC = cc
-O_FILES = $(FILES:.c=.o)
-O_MAIN =  $(MAIN:.c=.o)
-CFLAGS = -Wall -Werror -Wextra 
-LIBFTLINK = -L./libft -lft -I./libft
-LIBFT = libft.a
+CFLAGS = -Wall -Werror -Wextra -I./libft 
 
-.PHONY: all $(NAME) test clean fclean re bonus
+O_FILES = $(FILES:.c=.o)
+
+LIBFT_DIR = ./libft
+LIBFT = $(LIBFT_DIR)/libft.a
+LIBFTLINK = -L$(LIBFT_DIR) -lft
+
+.PHONY: all test clean fclean re bonus
 
 all: $(NAME)
 
-re: clean all
-
-retest: clean test
-
-test: $(HEADER) $(FILES) $(MAIN)
-	cc $(CFLAGS) $(FILES) $(MAIN) $(LIBFT) -o $(TEST) -I.
-
 $(LIBFT):
-	make -C ./libft
-	cp libft/libft.a $(LIBFT)
+	make -C $(LIBFT_DIR)
 
-%.o: %.c 
-	cc -o $(CFLAGS) -c $? -I./libft
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
 
-$(NAME): $(O_FILES)
-	ar rcs $(NAME) $(O_FILES)
+$(NAME): $(O_FILES) $(LIBFT)
+	$(CC) $(CFLAGS) $(O_FILES) $(LIBFTLINK) -o $(NAME)
 
 clean:
-	rm -f $(O_FILES) $(O_MAIN)
+	rm -f $(O_FILES) 
+	make clean -C $(LIBFT_DIR)
 
-fclean:
-	rm -f $(O_FILES) $(NAME) $(O_MAIN)
+fclean: clean
+	rm -f $(NAME)
+	make fclean -C $(LIBFT_DIR)
+
+re: fclean all

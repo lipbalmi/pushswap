@@ -1,41 +1,44 @@
 *This project has been created as part of the 42 curriculum by alauer.*
 
-**Description**
+**Table of Contents**
 
-The ft_printf project of the 42 curriculum asks of students to recode the printf function of the classic C library, without its buffer management. Flag, field and precision management is also considered a bonus. The main goal is deepen the students knowledge of C fundamentals, library management and project management. Furthermore it gives an introduction to the topic of variadic functions and deepens knowledge about different base systems and type promotion.
+1) Description
+2) Instructions
+3) Resources
 
-**Instructions**
+# Description
 
-*make* - compiles the library
-*make re* - cleans object files and compiles the library
-*make test* - you can copy my rudimentary testing main and use this to compile it :) especially useful if you quickly want to add tests of your own
+**The *pushswap* project is an educational project of the 42 curriculum to deepen foundational knowledge in algorithms, time complexity and potentially bitwise operations.** The project consists of a sorting problem, where students are expected to sort a list of unique integers of variable size, with given operations in a specific number of operations.
 
-I recommend using Tripouille/printfTester or xicodomingues/francinette from Github for testing.
+For my implementation I have chosen to represent the two stacks as two doubly linked lists. After the input is sanitized, I normalize it by list rank and then sort them in 3 steps to achieve the required op count. I hardcoded specific operations for up to 5 list items, as they dont differ and used an binary LSD radix sort for anything bigger than n = 5. As this algorithm struggles in very low items, the hardcoded operations for n <= 5 provided the necessary speed up to match the requirements.
 
-All functions are fully documented. You check libft.h/ ft_printf.h for Doxygen comments (clangd should read them automatically for nvim/vim).
+# Instructions
 
-**Resources**
+**Compilation**
 
-*Variadic Functions*
-https://en.cppreference.com/w/c/variadic.html
-https://www.geeksforgeeks.org/c/variadic-functions-in-c/
-https://onepunchcoder.medium.com/variadic-functions-explained-fd3b4ab6fd84
+*make* - compile the program
 
-*Shift State*
-ttps://www.gnu.org/software/libc/manual/html_node/Shift-State.html
+*make clean* - clean object files
 
-*Hexadecimal conversions & Bases*
-https://www.geeksforgeeks.org/c/number-system-conversion-in-c/
-https://www.shadecoder.com/de/topics/what-is-integer-division-a-practical-guide-for-2025
-https://www.cs.cornell.edu/courses/cs2800/2015fa/lectures/lec17-division.html
+*make fclean* - clean object files and library
 
-*Type promotion*
-Kernighan & Ritchie, The C Programming Language, Second Edition (1988)
-Gustedt, Modern C, Third Edition (2025)
-Seacord, Effective C, Second Edition (2024)
+*make re* - clean and make
 
-AI, specifically Google Gemini was utilized in this project as a last resort resource if peer-to-peer contact or Googling didn't lead me to closer to a solution. It was never used to write code.
+**Testing**
 
-**Algorithm & Data structure**
+Use the tester provided by 42 or <https://github.com/gemartin99/Push-Swap-Tester> for an extended overview.
 
-As for algorithm I chose a simple string iteration, during which the program discerned between valid conversion specifiers and normal characters. The arguments for the conversion specifiers are stored in a *va_list* and the return value in an out variable. For convenience reasons I decided to only write helper functions for those specifier cases in which additional input validation was needed (pointer retrieval with %s and %p). For all other specifiers I rewrote common libft put and print functions to return an integer with the characters printed and added it to my out.
+# Resources
+
+Binary LSD Radix Sort:
+<https://www.cs.cornell.edu/courses/JavaAndDS/files/sort7Radix.pdf>
+<https://yuminlee2.medium.com/radix-sort-algorithm-764a260f2a04>
+
+Doubly Linked Lists:
+<https://medium.com/@Dev_Frank/c-linked-list-doubly-linked-list-561851cd732a>
+
+Algorithms and Time Complexity:
+<https://nostarch.com/algorithmic-thinking-2nd-edition>
+<https://www.geeksforgeeks.org/dsa/understanding-time-complexity-simple-examples/>
+
+**AI** (Claude) was used in this project to get a lead on debugging, after I tried debugging with printf, my own tests, the aforementioned testers and gdb.

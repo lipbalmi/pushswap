@@ -31,6 +31,13 @@ typedef struct s_list
 	void			*content;
 	struct s_list	*next;
 }					t_list;
+
+typedef struct s_dlist
+{
+	void			*content;
+	struct s_dlist	*next;
+	struct s_dlist	*prev;
+}					t_dlist;
 ///
 /// A function to check if a character is alphabetical.
 ///
@@ -291,6 +298,24 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size);
 /// is returned.
 ///
 size_t	ft_strlcpy(char *dst, const char *src, size_t size);
+///
+/// A function that takes a string and converts the first sequence of digits
+/// found into a long integer.
+///
+/// \param nptr A pointer to the string to look for digits in.
+/// \return The sequence of digits found in the string or NULL.
+///
+/// The atoi function begins with a validity check for the string and returns
+/// 0 if it is empty. It then scans the string for leading spaces defined
+/// according to the isspace function and skips those. Aftwards it tests for a
+/// possible polarity sign and sets a integer to be positive or negative based
+/// on the result.
+/// The main logic occurs by iterating through the rest of the string with
+/// pointer increments, as long as the index is a digit. It would then convert
+/// it to the integer value by subtracting 48 and adding it to the integer * 10.
+/// In any case the result is multiplied with the polarity and returned.
+///
+long	ft_atol(const char *nptr);
 ///
 /// A function that takes a string and converts the first sequence of digits
 /// found into an integer.
@@ -567,16 +592,41 @@ void	ft_putnbr_fd(int n, int fd);
 /// .
 t_list	*ft_lstnew(void *content);
 ///
-/// A function to add a node ahead of a list.
+/// A function to create a new node for the doubly linked list #t_dlist.
+///
+/// \param content The address of the data to act as content for the node.
+/// \return A pointer to the new node or NULL on failed allocation.
+///
+/// The function malloc's space for a #t_dlist and casts the return value to a
+/// t_dlist pointer. If the allocation is failed, NULL is returned.
+/// *content* is assigned to the structs content member and NULL to the next
+/// member.
+/// A pointer to the new node is returned.
+/// .
+t_dlist	*ft_dlstnew(void *content);
+///
+/// A function to add a node ahead of a linked list.
 /// 
 /// \param lst A pointer to the address of the current head node of a list.
 /// \param new A pointer to the node to be added as new head.
 ///
 /// The next member of *new* is assigned to *lst*. The address of the new head
-/// is then stored in the double pointer representing the head *lst*.
+/// is then stored in the double pointer representing the head *lst*. 
 ///
 void	ft_lstadd_front(t_list **lst, t_list *new);
 ///
+///
+/// A function to add a node ahead of a doubly linked list.
+/// 
+/// \param lst A pointer to the address of the current head node of a list.
+/// \param new A pointer to the node to be added as new head.
+///
+/// The next member of *new* is assigned to *lst*. The previous member of *lst*
+/// is *new*.
+/// The address of the new head is then stored in the double 
+/// pointer representing the head *lst*. 
+///
+void	ft_dlstadd_front(t_dlist **lst, t_dlist *new);
 /// A function to measure the length of a linked list of type #t_list.
 ///
 /// \param lst A node to measure the list from.
@@ -588,6 +638,17 @@ void	ft_lstadd_front(t_list **lst, t_list *new);
 /// It then returns the counter variable.
 ///
 int		ft_lstsize(t_list *lst);
+/// A function to measure the length of a doubly linked list of type #t_dlist.
+///
+/// \param lst A node to measure the list from.
+/// \return The size of the list as an integer.
+///
+/// The function makes a copy of the list and then increases a counter as many
+/// times as it can be set to it's next member without it being NULL (the list
+/// terminator).
+/// It then returns the counter variable.
+///
+int		ft_dlstsize(t_dlist *lst);
 ///
 /// A function to return the last node of a list.
 ///
@@ -600,8 +661,21 @@ int		ft_lstsize(t_list *lst);
 /// member is TRUE. The first time it's not it returns.
 ///
 t_list	*ft_lstlast(t_list *lst);
+
 ///
-/// A function to add a node to the back of a list.
+/// A function to return the last node of a doubly linked list.
+///
+/// \param lst A node of the list, that the last node is to be returned from.
+/// \return A pointer to the last node of the given list or NULL for invalid
+/// input.
+///
+/// The function first checks if the input is valid. If it's empty NULL is
+/// returned. It then iterates through the list as long as the nodes next
+/// member is TRUE. The first time it's not it returns.
+///
+t_dlist	*ft_dlstlast(t_dlist *lst);
+///
+/// A function to add a node to the back of a linked list.
 ///
 /// \param lst A pointer to the address of the current head of a list.
 /// \param new The new node to be appended.
@@ -612,6 +686,18 @@ t_list	*ft_lstlast(t_list *lst);
 /// is set to *new*;
 ///
 void	ft_lstadd_back(t_list **lst, t_list *new);
+///
+/// A function to add a node to the back of a doubly linked list.
+///
+/// \param lst A pointer to the address of the current head of a list.
+/// \param new The new node to be appended.
+/// 
+/// The function first checks the validity of the input. If *lst* or *new* is 0
+/// is returns. If *lst* is NULL is is set to new and the program stops.
+/// Otherwise the output of #ft_dlstlast on *lst* is stored and the next member
+/// is set to *new*;
+///
+void	ft_dlstadd_back(t_dlist **lst, t_dlist *new);
 ///
 /// A function to free one and only one node and delete it's content 
 /// from a #t_list.
@@ -624,6 +710,33 @@ void	ft_lstadd_back(t_list **lst, t_list *new);
 /// frees the node with free.
 ///
 void	ft_lstdelone(t_list *lst, void (*del)(void *));
+///
+/// A function to free one and only one node and delete it's content 
+/// from a #t_dlist.
+///
+/// \param lst The address of the node to delete.
+/// \param del The function to delete the content.
+///
+/// The function first does input validation. If *lst* or *del* is FALSE it
+/// stops the program. Otherwise it calls *del* on the content member and then
+/// frees the node with free.
+///
+void	ft_dlstdelone(t_dlist *lst, void (*del)(void *));
+///
+/// A function to delete a node and all following lists and the corresponding
+/// content from a #t_dlist.
+///
+/// \param lst A pointer to the address of a node of the list
+/// \param del The function to delete the content of the node
+/// 
+/// The function first does input validation. If *lst* or *del* is FALSE it
+/// stops the program. Otherwise it makes a copy of the list and
+/// iterates through it as long as the head is TRUE. It makes a temporary copy
+/// of the next member, deletes the data pointed to by content if existing with
+/// *del* and frees the node. It then sets the address stored previously as next
+/// node to operate on. Finally it sets *lst* to NULL.
+/// 
+void	ft_dlstclear(t_dlist **lst, void (*del)(void *));
 ///
 /// A function to delete a node and all following lists and the corresponding
 /// content from a #t_list.
@@ -653,6 +766,19 @@ void	ft_lstclear(t_list **lst, void (*del)(void *));
 ///
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 ///
+/// A function to apply function *f* to each content of each node in *lst*.
+///
+/// \param lst The list to be worked on.
+/// \param f The function to be applied.
+///
+/// The function first does input validation. If *lst* or *f* is FALSE it
+/// stops the program. Otherwise it makes a copy of the list and
+/// iterates through it as long as the head is TRUE. It makes a temporary copy
+/// of the list and iterates through it. It applies *f* to the content and
+/// changes to the node at the stored address.
+///
+void	ft_dlstiter(t_dlist *lst, void (*f)(void *));
+///
 /// A function to apply function *f* to each content of each node in *lst*. A
 /// new list is created with the changed content and returned.
 ///
@@ -673,6 +799,27 @@ void	ft_lstiter(t_list *lst, void (*f)(void *));
 /// node and the focus is changed to the node at the temporarily stored address.
 ///
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void*));
+///
+/// A function to apply function *f* to each content of each node in *lst*. A
+/// new doubly linked list is created with the changed content and returned.
+///
+/// \param lst The list to be worked on.
+/// \param f The function to be applied.
+/// \param del A function to clear content, if allocation fails.
+/// \return The new list, or NULL if node creation fails.
+/// 
+///
+/// The function first does input validation. If *lst* or *del* or *f* is 
+/// FALSE it stops the program. Otherwise it makes a copy of the list and
+/// iterates through it as long as the head is TRUE. It makes a temporary copy
+/// of the list and iterates through it. It applies *f* to the content and
+/// creates a new node with #ft_dlstnew and the modified content. If the node
+/// creation fails, it deletes the stored content and clears the new list with
+/// #ft_lstclear and returns NULL.
+/// If the creation is succesful, #ft_dlstadd_back is called to append the new
+/// node and the focus is changed to the node at the temporarily stored address.
+///
+t_dlist	*ft_dlstmap(t_dlist *lst, void *(*f)(void *), void (*del)(void*));
 ///
 /// A function that measures the length of an integer in base-10.
 ///

@@ -19,6 +19,7 @@ FILES = ft_isalpha.c \
 	ft_strlcpy.c \
 	ft_strlcat.c \
 	ft_atoi.c \
+	ft_atol.c \
 	ft_strnstr.c \
 	ft_strdup.c \
 	ft_calloc.c \
@@ -46,7 +47,16 @@ FILES = ft_isalpha.c \
 	ft_intlen_base.c \
 	ft_longlen_base.c \
 	ft_putaddress_base_fd_ret.c \
-	ft_addresslen_base.c
+	ft_addresslen_base.c \
+	ft_dlstnew.c \
+	ft_dlstadd_front.c \
+	ft_dlstsize.c \
+	ft_dlstlast.c \
+	ft_dlstadd_back.c \
+	ft_dlstdelone.c \
+	ft_dlstclear.c \
+	ft_dlstiter.c \
+	ft_dlstmap.c
 BONUS_FILES = ft_lstnew.c \
 			ft_lstadd_front.c \
 			ft_lstsize.c \
@@ -66,7 +76,7 @@ O_BONUS_FILES = $(BONUS_FILES:.c=.o)
 CFLAGS = -Wall -Werror -Wextra
 LIBDIR = libft
 
-.PHONY: all $(NAME) test clean fclean re bonus
+.PHONY: all test clean fclean re bonus
 
 all: $(NAME)
 
@@ -77,8 +87,10 @@ retest: clean test
 test: $(HEADER) $(FILES) $(MAIN)
 	cc $(CFLAGS) $(FILES) $(MAIN) -o $(TEST) -I.
 
-$(NAME): $(HEADER) $(FILES) $(BONUS_FILES) 
-	cc $(CFLAGS) -c $(FILES) $(BONUS_FILES) -I.
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@ -I.
+
+$(NAME): $(O_FILES) $(O_BONUS_FILES)
 	ar rcs $(NAME) $(O_FILES) $(O_BONUS_FILES)
 
 clean:
